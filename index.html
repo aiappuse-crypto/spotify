@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Web Player Clone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fab fa-spotify"></i> Spotify
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="active"><i class="fas fa-home"></i> Home</a>
+                <a href="#"><i class="fas fa-search"></i> Search</a>
+                <a href="#"><i class="fas fa-book-open"></i> Your Library</a>
+            </nav>
+            <div class="playlists">
+                <p class="section-title">PLAYLISTS</p>
+                <a href="#"><i class="fas fa-plus-square"></i> Create Playlist</a>
+                <a href="#"><i class="fas fa-heart"></i> Liked Songs</a>
+                <hr>
+                <div class="playlist-list">
+                    <a href="#">Tamil Superhits</a>
+                    <a href="#">Recent Favorites</a>
+                    <a href="#">Workout Mix</a>
+                    <a href="#">Chill Vibes</a>
+                    <a href="#">Top 50 - India</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="nav-arrows">
+                    <button><i class="fas fa-chevron-left"></i></button>
+                    <button><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="user-profile">
+                    <button class="upgrade-btn">Upgrade</button>
+                    <div class="profile-icon"><i class="fas fa-user"></i></div>
+                </div>
+            </header>
+            
+            <div class="playlist-header">
+                <img src="https://images.unsplash.com/photo-1493225457124-a1a2a5f5f92b?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Playlist Cover" class="cover-image">
+                <div class="playlist-info">
+                    <span class="type">PLAYLIST</span>
+                    <h1>Tamil Superhits</h1>
+                    <p class="description">Your favorite Tamil hits in one place. Experience the magic of music. Press play and enjoy!</p>
+                    <div class="meta">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Spotify_icon.svg/1982px-Spotify_icon.svg.png" class="spotify-badge" alt="Spotify">
+                        <span class="author">Spotify</span> • <span>9 songs</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="track-list-container">
+                <div class="play-section">
+                    <button class="play-btn-large" id="masterPlay"><i class="fas fa-play"></i></button>
+                    <button class="icon-btn"><i class="far fa-heart"></i></button>
+                    <button class="icon-btn"><i class="fas fa-ellipsis-h"></i></button>
+                </div>
+
+                <div class="track-list-header">
+                    <div class="col-title">#</div>
+                    <div class="col-title-text">TITLE</div>
+                    <div class="col-album">ALBUM</div>
+                    <div class="col-date">DATE ADDED</div>
+                    <div class="col-time"><i class="far fa-clock"></i></div>
+                </div>
+                <hr class="header-divider">
+
+                <div class="track-list" id="trackList">
+                    <!-- Tracks will be injected here via JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bottom Player -->
+    <div class="player-bar">
+        <div class="now-playing">
+            <img src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&q=80" alt="Cover" id="currentCover">
+            <div class="track-info">
+                <div class="track-name" id="currentTitle">Select a track</div>
+                <div class="artist-name" id="currentArtist">Artist</div>
+            </div>
+            <button class="icon-btn"><i class="far fa-heart"></i></button>
+        </div>
+
+        <div class="player-controls-container">
+            <div class="player-controls">
+                <button class="icon-btn"><i class="fas fa-random"></i></button>
+                <button class="icon-btn" id="prevBtn"><i class="fas fa-step-backward"></i></button>
+                <button class="play-pause-btn" id="playPauseBtn"><i class="fas fa-play"></i></button>
+                <button class="icon-btn" id="nextBtn"><i class="fas fa-step-forward"></i></button>
+                <button class="icon-btn"><i class="fas fa-redo"></i></button>
+            </div>
+            <div class="progress-container">
+                <span id="currentTime">0:00</span>
+                <div class="progress-bar-bg" id="progressBarBg">
+                    <div class="progress-bar-fill" id="progressBarFill"></div>
+                </div>
+                <span id="totalTime">0:00</span>
+            </div>
+        </div>
+
+        <div class="extra-controls">
+            <button class="icon-btn"><i class="fas fa-microphone"></i></button>
+            <button class="icon-btn"><i class="fas fa-bars"></i></button>
+            <button class="icon-btn"><i class="fas fa-laptop"></i></button>
+            <div class="volume-container">
+                <i class="fas fa-volume-up" style="color: #b3b3b3; font-size: 14px;"></i>
+                <div class="volume-bar-bg" id="volumeBarBg">
+                    <div class="volume-bar-fill" id="volumeBarFill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioElement"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
